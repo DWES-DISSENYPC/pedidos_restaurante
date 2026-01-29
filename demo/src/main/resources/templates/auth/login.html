@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login - Gestión Restaurante</title>
+</head>
+<body>
+    <h2>Identificación de Trabajadores</h2>
+    
+    <div th:if="${param.error}" style="color:red">
+        Usuario o contraseña incorrectos.
+    </div>
+
+    <div th:if="${param.registrado}" style="color:green">
+        ¡Registro completado! Ya puedes identificarte.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <div>
+            <label>Usuario:</label>
+            <input type="text" name="username" required />
+        </div>
+        <div>
+            <label>Contraseña:</label>
+            <input type="password" name="password" required />
+        </div>
+        <button type="submit">Entrar</button>
+    </form>
+    
+    <p>¿Eres nuevo? <a th:href="@{/registro}">Regístrate aquí</a></p>
+</body>
+</html>

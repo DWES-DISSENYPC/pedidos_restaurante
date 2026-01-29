@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro de Trabajadores</title>
+</head>
+<body>
+    <h2>Registro de nuevo trabajador</h2>
+    <form th:action="@{/registro}" th:object="${usuarioDTO}" method="post">
+        <div>
+            <label>Usuario:</label>
+            <input type="text" th:field="*{username}" />
+            <p th:if="${#fields.hasErrors('username')}" th:errors="*{username}" style="color:red"></p>
+        </div>
+        <div>
+            <label>Contraseña:</label>
+            <input type="password" th:field="*{password}" />
+            <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:red"></p>
+        </div>
+        <button type="submit">Registrar</button>
+    </form>
+    <p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión aquí</a></p>
+</body>
+</html>
