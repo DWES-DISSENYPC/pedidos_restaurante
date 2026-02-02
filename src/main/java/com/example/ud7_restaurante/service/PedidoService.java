@@ -1,5 +1,6 @@
 package com.example.ud7_restaurante.service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -50,8 +51,19 @@ public class PedidoService {
     }
 
     public PedidoDTO añadirPedido(PedidoDTO dto){
+        dto.setFecha(LocalDateTime.now());
         Pedido pedido = pedidoRepository.save(dtoToEntity(dto));
         return entityToDto(pedido);        
+    }
+
+    public PedidoDTO modificar(PedidoDTO dto) {
+        if (!pedidoRepository.existsById(dto.getId())) throw new RecursoNoEncontradoException("No existe el producto que uieres modificar") ;
+
+        Pedido p = dtoToEntity(dto);
+        Pedido modificado = pedidoRepository.save(p);
+        PedidoDTO dtoguardado = entityToDto(modificado);
+        return dtoguardado;
+
     }
 
     public PedidoDTO entityToDto(Pedido pedido){

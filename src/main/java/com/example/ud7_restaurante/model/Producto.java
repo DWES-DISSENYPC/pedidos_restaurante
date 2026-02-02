@@ -2,6 +2,8 @@ package com.example.ud7_restaurante.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -23,5 +25,9 @@ public class Producto {
     private String nombre;
     private String descripcion;
     private Double precio;
+
+    @Enumerated(EnumType.STRING)
     private Categoria categoria;
+
+    private Boolean activo;
 }
