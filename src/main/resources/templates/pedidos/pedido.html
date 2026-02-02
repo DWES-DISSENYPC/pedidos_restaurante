@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido</title>
+</head>
+<body>
+    <h1>DETALLES PEDIDO</h1>
+    <p th:text="|Fecha: ${p.fecha} - Estado: ${p.estado} - Precio total: ${p.total}|"></p>
+    <p>Lista de Líneas de este pedido:</p>
+    <div>
+        <ul>
+            <li th:each="lp : ${lineas}"
+                th:text="|Producto: ${lp.idProducto} - Cantidad: ${lp.cantidad} |"
+            ></li>
+        </ul>
+    </div>
+</body>
+</html>
