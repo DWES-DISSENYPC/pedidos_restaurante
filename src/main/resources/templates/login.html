@@ -6,6 +6,7 @@
     <title>Login</title>
 </head>
 <body>
+    <div th:replace="~{fragments/navbar :: menu}"></div>
     <h1>LOGIN</h1>
     <form th:action="@{/login}" method="post">
         <label>Usuario</label>

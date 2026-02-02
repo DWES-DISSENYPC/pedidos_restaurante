@@ -6,7 +6,9 @@
     <title>Pedidos</title>
 </head>
 <body>
+    <div th:replace="~{fragments/navbar :: menu}"></div>
     <h1>LISTA DE PEDIDOS</h1>
+    
     <div>
         <ul>
     <li th:each="p : ${pedidos}">

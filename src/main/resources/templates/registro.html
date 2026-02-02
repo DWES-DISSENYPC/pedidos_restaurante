@@ -6,6 +6,7 @@
     <title>Registrar</title>
 </head>
 <body>
+    <div th:replace="~{fragments/navbar :: menu}"></div>
     <h1>REGISTRO</h1>
     <form th:action="@{/registro}" method="post" th:object="${u}">
         <label>Usuario</label>
@@ -14,7 +15,7 @@
         <label>Contraseña</label>
         <input type="password" th:field="*{contraseña}">
 
-        <button type="submit">Iniciar Sesión</button>
+        <button type="submit">Registrar Usuario</button>
     </form>
 </body>
 </html>

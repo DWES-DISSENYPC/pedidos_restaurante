@@ -1,0 +1,12 @@
+<div th:fragment="menu">
+    <nav style="background-color: #3b0fda; color: white; padding: 10px;">
+        <a th:href="@{/pedidos}" style="color: white;">Listado Pedidos</a> |
+        <a th:href="@{/login}" style="color: white;">Login</a> |
+        <a th:href="@{registro}" style="color: white;">Registro</a> |
+        
+        
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit">Cerrar Sesión</button>
+        </form>
+    </nav>
+</div>

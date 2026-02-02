@@ -6,6 +6,7 @@
     <title>Welcome</title>
 </head>
 <body>
+    <div th:replace="~{fragments/navbar :: menu}"></div>
     <h1 th:text="|Hola, ${nombre}|"></h1>
     <a th:href="@{/pedidos}">pedidos</a>
 </body>
